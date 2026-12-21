@@ -1,11 +1,9 @@
 resource "aws_security_group" "demo" {
-  name = "insecure-demo"
+  name = "secure-demo"
 
-  ingress {
-    description = "Allow SSH from anywhere"
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+  description = "Security group without public SSH access"
+
+  tags = {
+    Name = "secure-demo"
   }
 }
