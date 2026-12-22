@@ -1,0 +1,4 @@
+res.writeHead(200, {
+  "Content-Type": "text/html",
+  "X-Content-Type-Options": "nosniff"
+});
