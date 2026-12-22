@@ -1,0 +1,20 @@
+
+# Security Policy
+
+policy:
+  hard_gate:
+    severity:
+      - CRITICAL
+    action: fail_pipeline
+
+  soft_gate:
+    severity:
+      - MEDIUM
+      - LOW
+    action: report_only
+
+  exceptions:
+    - vulnerability: "CVE-REPLACE-WITH-REAL-ID"
+      reason: "Temporary exception pending remediation"
+      expires: "2027-01-21"
+      approved: true
