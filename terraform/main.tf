@@ -1,4 +1,5 @@
 resource "aws_security_group" "allow_ssh" {
+  #checkov:skip=CKV2_AWS_5:Standalone security group for CI/CD IaC scan demo
   name        = "allow_ssh"
   description = "Allow SSH inbound traffic from internal network"
 
