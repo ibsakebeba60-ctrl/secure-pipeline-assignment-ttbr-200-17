@@ -1,3 +1,3 @@
 module.exports = {
-  awsAccessKeyId: "AKIAIOSFODNN7EXAMPLE"
+  awsKey: "AKIAIOSFODNN7EXAMPLE"
 };
