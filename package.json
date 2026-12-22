@@ -20,5 +20,6 @@
   "homepage": "https://github.com/ibsakebeba60-ctrl/secure-pipeline-assignment-ttbr-200-17#readme",
   "dependencies": {
     "lodash": "^4.18.1"
-  }
+  },
+  "devDependencies": {}
 }
