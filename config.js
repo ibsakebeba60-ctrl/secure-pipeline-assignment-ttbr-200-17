@@ -1,3 +1,4 @@
-module.exports = {
-  awsKey: "AKIAIOSFODNN7EXAMPLE"
+const config = {
+  awsKey: process.env.AWS_KEY
 };
+module.exports = config;

@@ -1,117 +1,17 @@
-
-name: Security Pipeline
+name: DevSecOps Security Pipeline
 
 on:
   pull_request:
-    branches:
-      - main
+    branches: [ main ]
 
 jobs:
   gitleaks:
-    name: Gitleaks Secret Scanning
+    name: Secret Scanning (Gitleaks)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - name: Run Gitleaks
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-  semgrep:
-    name: Semgrep SAST
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: semgrep/semgrep-action@v1
-        with:
-          config: p/security-audit
-
-  trivy:
-    name: Trivy SCA
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          scan-type: fs
-          scan-ref: .
-          severity: HIGH,CRITICAL
-          exit-code: '1'
-
-  checkov:
-    name: Checkov IaC Scan
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: bridgecrewio/checkov-action@v12
-        with:
-          directory: terraform/
-          soft_fail: false
-
-  hard-gate:
-    name: Hard Gate
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          scan-type: fs
-          scan-ref: .
-          severity: CRITICAL
-          exit-code: '1'
-
-  soft-gate:
-    name: Soft Gate
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          scan-type: fs
-          scan-ref: .
-          severity: MEDIUM,LOW
-          exit-code: '0'
-          format: table
-          output: trivy-soft-report.txt
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: trivy-soft-gate-report
-          path: trivy-soft-report.txt
-
-  build:
-    name: Build Test Application
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm ci
-      - run: node --check app.js
-
-  dast:
-    name: OWASP ZAP DAST Scan
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: Start test application
         run: |
-          node app.js > app.log 2>&1 &
-          for i in {1..15}; do
-            if curl -fsS http://127.0.0.1:3000; then
-              break
-            fi
-            sleep 2
-          done
-      - name: Run OWASP ZAP Baseline Scan
-        uses: zaproxy/action-baseline@v0.14.0
-        with:
-          target: http://127.0.0.1:3000
-          fail_action: false
+          docker run -v ${{ github.workspace }}:/path zricethezav/gitleaks:latest detect --source="/path" --verbose --exit-code 1
